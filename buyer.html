@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Acquirenti — Circuito Riservato Napoli</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <header>
+    <div class="header-inner">
+      <a href="index.html" class="logo">Circuito Riservato</a>
+      <nav>
+        <a href="index.html">Home</a>
+        <a href="buyer.html" class="active">Acquirenti</a>
+        <a href="seller.html">Venditori</a>
+        <a href="partner.html">Partner</a>
+        <a href="invest.html">Investitori</a>
+        <a href="roadmap.html">Roadmap</a>
+        <a href="admin.html">Backoffice</a>
+        <a href="match.html">Matching</a>
+        <a href="report.html">Report</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <h1 class="page-title">Cerco Casa a Napoli</h1>
+    <p class="lead">Registrati nel circuito per ricevere opportunità esclusive nella fascia 100k–300k.</p>
+
+    <div class="card">
+      <h2 class="card-title">Iscrizione Acquirente</h2>
+      <span class="pill">Fascia 100k–300k</span>
+
+      <div class="stepper mt-20" data-flow="buyer">
+        <div class="progress-bar">
+          <div class="progress-bar-fill" data-progress style="width: 0%"></div>
+        </div>
+        <div class="step-indicator">Step <span data-step>1</span> di 4</div>
+
+        <!-- Step 1: Motivazione -->
+        <div class="step is-active" data-step-panel="1">
+          <h3>Perché stai cercando casa?</h3>
+          <p>Aiutaci a capire le tue esigenze per proporti le opportunità più adatte.</p>
+          <div class="choices">
+            <button class="choice" data-pick="reason" data-val="prima-casa">Prima casa</button>
+            <button class="choice" data-pick="reason" data-val="investimento">Investimento</button>
+            <button class="choice" data-pick="reason" data-val="cambio">Cambio casa</button>
+            <button class="choice" data-pick="reason" data-val="altro">Altro</button>
+          </div>
+          <div class="actions">
+            <button class="btn primary" data-next>Avanti &rarr;</button>
+          </div>
+        </div>
+
+        <!-- Step 2: Tempistiche -->
+        <div class="step" data-step-panel="2">
+          <h3>Entro quando vorresti acquistare?</h3>
+          <div class="choices">
+            <button class="choice" data-pick="timing" data-val="subito">Subito (1-3 mesi)</button>
+            <button class="choice" data-pick="timing" data-val="medio">Medio termine (3-6 mesi)</button>
+            <button class="choice" data-pick="timing" data-val="lungo">Con calma (6+ mesi)</button>
+          </div>
+          <div class="actions">
+            <button class="btn secondary" data-prev>&larr; Indietro</button>
+            <button class="btn primary" data-next>Avanti &rarr;</button>
+          </div>
+        </div>
+
+        <!-- Step 3: Budget e zona -->
+        <div class="step" data-step-panel="3">
+          <h3>Budget e zona preferita</h3>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="budgetMax">Budget massimo (&euro;)</label>
+              <input type="number" id="budgetMax" data-input="budgetMax" min="100000" max="300000" step="5000" value="200000">
+            </div>
+            <div class="form-group">
+              <label for="zone">Zona preferita</label>
+              <input type="text" id="zone" data-input="zone" placeholder="Es: Vomero, Chiaia, Centro storico...">
+            </div>
+          </div>
+          <div class="actions">
+            <button class="btn secondary" data-prev>&larr; Indietro</button>
+            <button class="btn primary" data-next>Avanti &rarr;</button>
+          </div>
+        </div>
+
+        <!-- Step 4: Contatti e submit -->
+        <div class="step" data-step-panel="4">
+          <h3>Completa l'iscrizione</h3>
+          <p class="mb-12">Inserisci i tuoi dati per entrare nel circuito.</p>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="email">Email *</label>
+              <input type="email" id="email" data-input="email" placeholder="tua@email.com" required>
+            </div>
+            <div class="form-group">
+              <label for="phone">Telefono (opzionale)</label>
+              <input type="tel" id="phone" data-input="phone" placeholder="+39...">
+            </div>
+          </div>
+          <div class="form-group inline">
+            <input type="checkbox" id="consent" data-input="consent">
+            <label for="consent">Acconsento al trattamento dei dati personali (demo)</label>
+          </div>
+          <div class="actions">
+            <button class="btn secondary" data-prev>&larr; Indietro</button>
+            <button class="btn primary" data-submit>Iscrivimi al Circuito</button>
+          </div>
+          <div class="result" data-result></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2 class="card-title">Vantaggi per gli acquirenti</h2>
+      <div class="grid2">
+        <div class="box">
+          <h3>Accesso esclusivo</h3>
+          <div class="muted">Immobili off-market prima che vengano pubblicati sui portali</div>
+        </div>
+        <div class="box">
+          <h3>Match intelligente</h3>
+          <div class="muted">Ricevi solo opportunità compatibili con le tue preferenze</div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    Demo Pilota Napoli — Circuito Riservato &copy; 2024
+  </footer>
+</body>
+</html>

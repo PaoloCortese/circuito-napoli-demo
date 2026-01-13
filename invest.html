@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Investitori — Circuito Riservato Napoli</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <header>
+    <div class="header-inner">
+      <a href="index.html" class="logo">Circuito Riservato</a>
+      <nav>
+        <a href="index.html">Home</a>
+        <a href="buyer.html">Acquirenti</a>
+        <a href="seller.html">Venditori</a>
+        <a href="partner.html">Partner</a>
+        <a href="invest.html" class="active">Investitori</a>
+        <a href="roadmap.html">Roadmap</a>
+        <a href="admin.html">Backoffice</a>
+        <a href="match.html">Matching</a>
+        <a href="report.html">Report</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <h1 class="page-title">Investi nel Circuito</h1>
+    <p class="lead">Supporta la crescita del Circuito Riservato e partecipa al successo del modello.</p>
+
+    <div class="card">
+      <h2 class="card-title">Manifestazione di Interesse</h2>
+      <span class="pill warning">Early Stage</span>
+
+      <form data-form="invest" class="mt-20">
+        <div class="form-row">
+          <div class="form-group">
+            <label for="name">Nome e Cognome *</label>
+            <input type="text" id="name" data-input="name" placeholder="Maria Bianchi" required>
+          </div>
+          <div class="form-group">
+            <label for="email">Email *</label>
+            <input type="email" id="email" data-input="email" placeholder="maria@investitore.it" required>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="ticket">Ticket indicativo *</label>
+            <select id="ticket" data-input="ticket" required>
+              <option value="">Seleziona...</option>
+              <option value="10-25k">&euro;10k – &euro;25k</option>
+              <option value="25-50k">&euro;25k – &euro;50k</option>
+              <option value="50-100k">&euro;50k – &euro;100k</option>
+              <option value="100k+">&euro;100k+</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="profile">Profilo investitore</label>
+            <select id="profile" data-input="profile">
+              <option value="">Seleziona...</option>
+              <option value="business-angel">Business Angel</option>
+              <option value="family-office">Family Office</option>
+              <option value="vc">Venture Capital</option>
+              <option value="privato">Privato</option>
+              <option value="altro">Altro</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-group inline">
+          <input type="checkbox" id="consent" data-input="consent">
+          <label for="consent">Acconsento al trattamento dei dati personali e a essere ricontattato *</label>
+        </div>
+
+        <div class="actions">
+          <button type="submit" class="btn primary">Manifesta interesse</button>
+          <button type="button" class="btn secondary small" data-demo-dump="invest">Dump dati (demo)</button>
+        </div>
+
+        <div class="result" data-result></div>
+      </form>
+    </div>
+
+    <div class="card">
+      <h2 class="card-title">L'opportunità</h2>
+      <div class="grid2">
+        <div class="box">
+          <h3>Mercato</h3>
+          <div class="big">&euro;2B+</div>
+          <div class="muted">Volume transazioni fascia 100k-300k in Campania</div>
+        </div>
+        <div class="box">
+          <h3>Modello</h3>
+          <div class="big">SaaS+</div>
+          <div class="muted">Revenue ricorrente + success fee su transazioni</div>
+        </div>
+        <div class="box">
+          <h3>Fase</h3>
+          <div class="big">Pilot</div>
+          <div class="muted">Validazione del modello su Napoli</div>
+        </div>
+        <div class="box">
+          <h3>Obiettivo</h3>
+          <div class="big">10</div>
+          <div class="muted">Città italiane entro 24 mesi</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2 class="card-title">Perché investire</h2>
+      <div class="timeline">
+        <div class="timeline-item done">
+          <h4>Mercato frammentato</h4>
+          <p>Nessun player domina la fascia 100k-300k con un approccio tech-enabled</p>
+        </div>
+        <div class="timeline-item done">
+          <h4>Network effect</h4>
+          <p>Più utenti = più valore per tutti i partecipanti al circuito</p>
+        </div>
+        <div class="timeline-item current">
+          <h4>Timing perfetto</h4>
+          <p>Il mercato è pronto per modelli innovativi post-pandemia</p>
+        </div>
+        <div class="timeline-item">
+          <h4>Team esperto</h4>
+          <p>Founder con track record nel real estate e tech</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="note mt-20">
+      <strong>Nota:</strong> Questa è una demo. Per informazioni reali sull'opportunità di investimento, contattaci direttamente.
+    </div>
+  </main>
+
+  <footer>
+    Demo Pilota Napoli — Circuito Riservato &copy; 2024
+  </footer>
+</body>
+</html>

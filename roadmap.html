@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Roadmap — Circuito Riservato Napoli</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <header>
+    <div class="header-inner">
+      <a href="index.html" class="logo">Circuito Riservato</a>
+      <nav>
+        <a href="index.html">Home</a>
+        <a href="buyer.html">Acquirenti</a>
+        <a href="seller.html">Venditori</a>
+        <a href="partner.html">Partner</a>
+        <a href="invest.html">Investitori</a>
+        <a href="roadmap.html" class="active">Roadmap</a>
+        <a href="admin.html">Backoffice</a>
+        <a href="match.html">Matching</a>
+        <a href="report.html">Report</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <h1 class="page-title">Dashboard &amp; Roadmap</h1>
+    <p class="lead">Stato attuale del circuito e piano di sviluppo.</p>
+
+    <div class="card">
+      <h2 class="card-title">KPI Demo — Napoli</h2>
+      <div class="grid4">
+        <div class="box">
+          <h3>Acquirenti</h3>
+          <div class="big" data-kpi="buyerCount">0</div>
+          <div class="muted">Registrati</div>
+        </div>
+        <div class="box">
+          <h3>Venditori</h3>
+          <div class="big" data-kpi="sellerCount">0</div>
+          <div class="muted">Richieste</div>
+        </div>
+        <div class="box">
+          <h3>Partner</h3>
+          <div class="big" data-kpi="partnerCount">0</div>
+          <div class="muted">Candidature</div>
+        </div>
+        <div class="box">
+          <h3>Investitori</h3>
+          <div class="big" data-kpi="investCount">0</div>
+          <div class="muted">Interessati</div>
+        </div>
+      </div>
+      <div class="actions" style="justify-content: center;">
+        <button class="btn secondary small" data-refresh-kpi>Aggiorna KPI</button>
+        <button class="btn danger small" data-reset="all">Reset tutti i dati</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2 class="card-title">Roadmap Prodotto</h2>
+      <div class="timeline">
+        <div class="timeline-item done">
+          <h4>Fase 1: Validazione Concept</h4>
+          <p>Landing page, raccolta interesse iniziale, interviste utenti</p>
+        </div>
+        <div class="timeline-item done">
+          <h4>Fase 2: MVP Demo</h4>
+          <p>Stepper buyer/seller, form partner/invest, storage locale</p>
+        </div>
+        <div class="timeline-item current">
+          <h4>Fase 3: Pilot Napoli</h4>
+          <p>Backend reale, autenticazione, matching algorithm, primi utenti paganti</p>
+        </div>
+        <div class="timeline-item">
+          <h4>Fase 4: Product-Market Fit</h4>
+          <p>Ottimizzazione conversioni, pricing validation, unit economics</p>
+        </div>
+        <div class="timeline-item">
+          <h4>Fase 5: Scaling</h4>
+          <p>Espansione ad altre città campane, poi nazionali</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2 class="card-title">Prossimi step</h2>
+      <div class="grid2">
+        <div class="box">
+          <h3>Tech</h3>
+          <div class="muted">Backend Node.js/Supabase, auth, dashboard admin, notifiche email</div>
+        </div>
+        <div class="box">
+          <h3>Business</h3>
+          <div class="muted">Onboarding primi 10 partner, pricing test, legal setup</div>
+        </div>
+        <div class="box">
+          <h3>Marketing</h3>
+          <div class="muted">Campagne local Napoli, referral program, PR locale</div>
+        </div>
+        <div class="box">
+          <h3>Funding</h3>
+          <div class="muted">Chiusura pre-seed, advisory board, accelerator application</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="note info mt-20">
+      <strong>Demo:</strong> I dati mostrati sono salvati nel localStorage del browser. Usa i pulsanti sopra per aggiornare o resettare.
+    </div>
+  </main>
+
+  <footer>
+    Demo Pilota Napoli — Circuito Riservato &copy; 2024
+  </footer>
+</body>
+</html>

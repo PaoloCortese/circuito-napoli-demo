@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Partner — Circuito Riservato Napoli</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <header>
+    <div class="header-inner">
+      <a href="index.html" class="logo">Circuito Riservato</a>
+      <nav>
+        <a href="index.html">Home</a>
+        <a href="buyer.html">Acquirenti</a>
+        <a href="seller.html">Venditori</a>
+        <a href="partner.html" class="active">Partner</a>
+        <a href="invest.html">Investitori</a>
+        <a href="roadmap.html">Roadmap</a>
+        <a href="admin.html">Backoffice</a>
+        <a href="match.html">Matching</a>
+        <a href="report.html">Report</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <h1 class="page-title">Diventa Partner</h1>
+    <p class="lead">Agenti immobiliari, agenzie e professionisti: accedi a lead qualificati e opportunità esclusive.</p>
+
+    <div class="card">
+      <h2 class="card-title">Candidatura Partner</h2>
+      <span class="pill">Napoli — Fascia 100k–300k</span>
+
+      <form data-form="partner" class="mt-20">
+        <div class="form-row">
+          <div class="form-group">
+            <label for="name">Nome e Cognome *</label>
+            <input type="text" id="name" data-input="name" placeholder="Mario Rossi" required>
+          </div>
+          <div class="form-group">
+            <label for="email">Email *</label>
+            <input type="email" id="email" data-input="email" placeholder="mario@agenzia.it" required>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="role">Ruolo *</label>
+            <select id="role" data-input="role" required>
+              <option value="">Seleziona...</option>
+              <option value="agente">Agente immobiliare</option>
+              <option value="agenzia">Titolare agenzia</option>
+              <option value="costruttore">Costruttore</option>
+              <option value="notaio">Notaio</option>
+              <option value="geometra">Geometra/Architetto</option>
+              <option value="altro">Altro</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="zone">Zona operativa *</label>
+            <input type="text" id="zone" data-input="zone" placeholder="Es: Vomero, Chiaia, Posillipo..." required>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="services">Servizi offerti</label>
+          <textarea id="services" data-input="services" rows="3" placeholder="Descrivi brevemente i tuoi servizi e la tua esperienza..."></textarea>
+        </div>
+
+        <div class="actions">
+          <button type="submit" class="btn primary">Invia candidatura</button>
+          <button type="button" class="btn secondary small" data-demo-dump="partner">Dump dati (demo)</button>
+        </div>
+
+        <div class="result" data-result></div>
+      </form>
+    </div>
+
+    <div class="card">
+      <h2 class="card-title">Vantaggi per i partner</h2>
+      <div class="grid2">
+        <div class="box">
+          <h3>Lead qualificati</h3>
+          <div class="muted">Acquirenti e venditori già profilati e motivati</div>
+        </div>
+        <div class="box">
+          <h3>Nessun costo fisso</h3>
+          <div class="muted">Paghi solo a risultato, modello success fee</div>
+        </div>
+        <div class="box">
+          <h3>Esclusività zona</h3>
+          <div class="muted">Possibilità di diventare partner esclusivo per la tua zona</div>
+        </div>
+        <div class="box">
+          <h3>Supporto dedicato</h3>
+          <div class="muted">Formazione e strumenti per massimizzare i risultati</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2 class="card-title">Come funziona</h2>
+      <div class="timeline">
+        <div class="timeline-item done">
+          <h4>1. Candidatura</h4>
+          <p>Compila il form e raccontaci chi sei</p>
+        </div>
+        <div class="timeline-item">
+          <h4>2. Valutazione</h4>
+          <p>Verifichiamo il tuo profilo e la zona di competenza</p>
+        </div>
+        <div class="timeline-item">
+          <h4>3. Onboarding</h4>
+          <p>Formazione sulla piattaforma e accesso al circuito</p>
+        </div>
+        <div class="timeline-item">
+          <h4>4. Operatività</h4>
+          <p>Ricevi lead e gestisci le opportunità</p>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    Demo Pilota Napoli — Circuito Riservato &copy; 2024
+  </footer>
+</body>
+</html>

@@ -1,0 +1,720 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Backoffice — Circuito Riservato Napoli</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="app.js"></script>
+  <style>
+    .admin-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.85rem;
+      margin-top: 16px;
+    }
+    .admin-table th,
+    .admin-table td {
+      padding: 10px 12px;
+      text-align: left;
+      border-bottom: 1px solid #eee;
+    }
+    .admin-table th {
+      background: #f9fafb;
+      font-weight: 600;
+      color: #555;
+      text-transform: uppercase;
+      font-size: 0.75rem;
+      letter-spacing: 0.5px;
+    }
+    .admin-table tr:hover {
+      background: #fafafa;
+    }
+    .admin-table td {
+      max-width: 200px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    .table-wrapper {
+      overflow-x: auto;
+      margin-top: 12px;
+    }
+    .section-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 8px;
+    }
+    .section-header h2 {
+      margin: 0;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .count-badge {
+      background: #2563eb;
+      color: #fff;
+      padding: 4px 12px;
+      border-radius: 20px;
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+    .empty-state {
+      text-align: center;
+      padding: 32px;
+      color: #888;
+    }
+    .mode-toggle-card {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .mode-toggle-card label {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      cursor: pointer;
+      font-weight: 500;
+    }
+    .mode-toggle-card input[type="checkbox"] {
+      width: 18px;
+      height: 18px;
+    }
+    .mode-status {
+      padding: 6px 14px;
+      border-radius: 20px;
+      font-weight: 600;
+      font-size: 0.85rem;
+    }
+    .mode-status.demo {
+      background: #fef3c7;
+      color: #b45309;
+    }
+    .mode-status.reale {
+      background: #d1fae5;
+      color: #047857;
+    }
+    .summary-counts {
+      display: flex;
+      gap: 12px;
+      font-size: 0.8rem;
+      margin-left: auto;
+    }
+    .summary-counts span {
+      padding: 4px 10px;
+      border-radius: 12px;
+      background: #f3f4f6;
+    }
+    .summary-counts .test {
+      background: #fef3c7;
+      color: #b45309;
+    }
+    .summary-counts .reali {
+      background: #d1fae5;
+      color: #047857;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="header-inner">
+      <a href="index.html" class="logo">Circuito Riservato</a>
+      <nav>
+        <a href="index.html">Home</a>
+        <a href="buyer.html">Acquirenti</a>
+        <a href="seller.html">Venditori</a>
+        <a href="partner.html">Partner</a>
+        <a href="invest.html">Investitori</a>
+        <a href="roadmap.html">Roadmap</a>
+        <a href="admin.html" class="active">Backoffice</a>
+        <a href="match.html">Matching</a>
+        <a href="report.html">Report</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <h1 class="page-title">Backoffice Admin</h1>
+    <p class="lead">Visualizza e gestisci i dati demo salvati nel browser.</p>
+
+    <!-- AZIONI GLOBALI -->
+    <div class="card">
+      <h2 class="card-title">Azioni Globali</h2>
+      <div class="actions" style="flex-wrap:wrap;">
+        <button class="btn primary" id="btnSeedTest">📥 Carica dati test (Napoli)</button>
+        <button class="btn danger" id="btnCleanTest">🧹 Pulisci dati test</button>
+        <button class="btn secondary" id="btnResetAll">🗑️ Reset totale (tutto)</button>
+        <a href="match.html" class="btn secondary">🔗 Vai a Matching</a>
+        <a href="report.html" class="btn secondary">📊 Vai a Report</a>
+      </div>
+      <div class="note mt-12">
+        <strong>Info:</strong> "Carica dati test" inserisce record demo realistici (Napoli). "Pulisci dati test" rimuove solo quelli con <code>isTest:true</code>, preservando i dati reali.
+      </div>
+    </div>
+
+    <!-- MODALITÀ DEMO/REALE -->
+    <div class="card">
+      <div class="mode-toggle-card">
+        <label>
+          <input type="checkbox" id="demoModeToggle">
+          Mostra solo dati DEMO (test)
+        </label>
+        <span id="modeStatus" class="mode-status reale">REALE</span>
+        <div class="summary-counts" id="globalSummary">
+          <span>Tot: <strong id="globalTot">0</strong></span>
+          <span class="test">Test: <strong id="globalTest">0</strong></span>
+          <span class="reali">Reali: <strong id="globalReali">0</strong></span>
+        </div>
+      </div>
+    </div>
+
+    <!-- BUYER -->
+    <div class="card" id="section-buyer">
+      <div class="section-header">
+        <h2 class="card-title" style="border:none;padding:0;margin:0;">
+          Buyer <span class="count-badge" data-count="buyer">0</span>
+        </h2>
+        <div class="summary-counts" data-summary="buyer">
+          <span>Tot: <strong data-sum-tot="buyer">0</strong></span>
+          <span class="test">Test: <strong data-sum-test="buyer">0</strong></span>
+          <span class="reali">Reali: <strong data-sum-reali="buyer">0</strong></span>
+        </div>
+        <div class="actions" style="margin:0;">
+          <button class="btn secondary small" data-export="buyer">Esporta JSON</button>
+          <button class="btn secondary small" data-export-csv="buyer">Esporta CSV</button>
+          <button class="btn danger small" data-reset-section="buyer">Reset sezione</button>
+        </div>
+      </div>
+      <div class="table-wrapper" data-table="buyer"></div>
+    </div>
+
+    <!-- SELLER -->
+    <div class="card" id="section-seller">
+      <div class="section-header">
+        <h2 class="card-title" style="border:none;padding:0;margin:0;">
+          Seller <span class="count-badge" data-count="seller">0</span>
+        </h2>
+        <div class="summary-counts" data-summary="seller">
+          <span>Tot: <strong data-sum-tot="seller">0</strong></span>
+          <span class="test">Test: <strong data-sum-test="seller">0</strong></span>
+          <span class="reali">Reali: <strong data-sum-reali="seller">0</strong></span>
+        </div>
+        <div class="actions" style="margin:0;">
+          <button class="btn secondary small" data-export="seller">Esporta JSON</button>
+          <button class="btn secondary small" data-export-csv="seller">Esporta CSV</button>
+          <button class="btn danger small" data-reset-section="seller">Reset sezione</button>
+        </div>
+      </div>
+      <div class="table-wrapper" data-table="seller"></div>
+    </div>
+
+    <!-- PARTNER -->
+    <div class="card" id="section-partner">
+      <div class="section-header">
+        <h2 class="card-title" style="border:none;padding:0;margin:0;">
+          Partner <span class="count-badge" data-count="partner">0</span>
+        </h2>
+        <div class="summary-counts" data-summary="partner">
+          <span>Tot: <strong data-sum-tot="partner">0</strong></span>
+          <span class="test">Test: <strong data-sum-test="partner">0</strong></span>
+          <span class="reali">Reali: <strong data-sum-reali="partner">0</strong></span>
+        </div>
+        <div class="actions" style="margin:0;">
+          <button class="btn secondary small" data-export="partner">Esporta JSON</button>
+          <button class="btn secondary small" data-export-csv="partner">Esporta CSV</button>
+          <button class="btn danger small" data-reset-section="partner">Reset sezione</button>
+        </div>
+      </div>
+      <div class="table-wrapper" data-table="partner"></div>
+    </div>
+
+    <!-- INVEST -->
+    <div class="card" id="section-invest">
+      <div class="section-header">
+        <h2 class="card-title" style="border:none;padding:0;margin:0;">
+          Investitori <span class="count-badge" data-count="invest">0</span>
+        </h2>
+        <div class="summary-counts" data-summary="invest">
+          <span>Tot: <strong data-sum-tot="invest">0</strong></span>
+          <span class="test">Test: <strong data-sum-test="invest">0</strong></span>
+          <span class="reali">Reali: <strong data-sum-reali="invest">0</strong></span>
+        </div>
+        <div class="actions" style="margin:0;">
+          <button class="btn secondary small" data-export="invest">Esporta JSON</button>
+          <button class="btn secondary small" data-export-csv="invest">Esporta CSV</button>
+          <button class="btn danger small" data-reset-section="invest">Reset sezione</button>
+        </div>
+      </div>
+      <div class="table-wrapper" data-table="invest"></div>
+    </div>
+
+    <div class="note info mt-20">
+      <strong>Nota:</strong> I dati sono salvati nel localStorage del browser. L'esportazione scarica un file JSON. Il reset cancella solo la sezione selezionata.
+    </div>
+  </main>
+
+  <footer>
+    Demo Pilota Napoli — Circuito Riservato &copy; 2024
+  </footer>
+
+  <script>
+    (function(){
+      const LS_KEYS = {
+        buyer: "circuito_napoli_buyer",
+        seller: "circuito_napoli_seller",
+        partner: "circuito_napoli_partner",
+        invest: "circuito_napoli_invest"
+      };
+      const LS_DEMO_MODE = "circuito_admin_demoMode";
+
+      const COLUMNS = {
+        buyer: ["createdAt", "email", "zone", "budgetMax", "reason", "timing", "expectation", "phone"],
+        seller: ["createdAt", "email", "zone", "type", "price", "timing", "sellReason", "phone"],
+        partner: ["createdAt", "name", "email", "role", "zone", "services"],
+        invest: ["createdAt", "name", "email", "ticket", "profile", "consent"]
+      };
+
+      const LABELS = {
+        createdAt: "Data",
+        email: "Email",
+        zone: "Zona",
+        budgetMax: "Budget Max",
+        reason: "Motivo",
+        timing: "Tempistica",
+        expectation: "Aspettativa",
+        phone: "Telefono",
+        type: "Tipologia",
+        price: "Prezzo",
+        sellReason: "Motivo vendita",
+        name: "Nome",
+        role: "Ruolo",
+        services: "Servizi",
+        ticket: "Ticket",
+        profile: "Profilo",
+        consent: "Consenso"
+      };
+
+      // Demo Mode helpers
+      function getDemoMode(){
+        return localStorage.getItem(LS_DEMO_MODE) === "true";
+      }
+      function setDemoMode(val){
+        localStorage.setItem(LS_DEMO_MODE, val ? "true" : "false");
+      }
+
+      function loadData(key){
+        try {
+          return JSON.parse(localStorage.getItem(LS_KEYS[key]) || "[]");
+        } catch {
+          return [];
+        }
+      }
+
+      function filterByMode(data){
+        const demoMode = getDemoMode();
+        if(demoMode){
+          return data.filter(item => item.isTest === true);
+        } else {
+          return data.filter(item => item.isTest !== true);
+        }
+      }
+
+      function formatValue(val, col){
+        if(val === null || val === undefined || val === "") return "—";
+        if(col === "createdAt"){
+          const d = new Date(val);
+          return d.toLocaleDateString("it-IT") + " " + d.toLocaleTimeString("it-IT", {hour:"2-digit", minute:"2-digit"});
+        }
+        if(col === "budgetMax" || col === "price"){
+          return "€" + Number(val).toLocaleString("it-IT");
+        }
+        if(col === "consent"){
+          return val ? "Sì" : "No";
+        }
+        if(Array.isArray(val)){
+          return val.join(", ") || "—";
+        }
+        return String(val);
+      }
+
+      function updateSummary(section, allData){
+        const totEl = document.querySelector(`[data-sum-tot="${section}"]`);
+        const testEl = document.querySelector(`[data-sum-test="${section}"]`);
+        const realiEl = document.querySelector(`[data-sum-reali="${section}"]`);
+        const tot = allData.length;
+        const test = allData.filter(item => item.isTest === true).length;
+        const reali = tot - test;
+        if(totEl) totEl.textContent = tot;
+        if(testEl) testEl.textContent = test;
+        if(realiEl) realiEl.textContent = reali;
+        return { tot, test, reali };
+      }
+
+      function updateGlobalSummary(){
+        let gTot = 0, gTest = 0, gReali = 0;
+        Object.keys(LS_KEYS).forEach(key => {
+          const allData = loadData(key);
+          const tot = allData.length;
+          const test = allData.filter(item => item.isTest === true).length;
+          gTot += tot;
+          gTest += test;
+          gReali += (tot - test);
+        });
+        document.getElementById("globalTot").textContent = gTot;
+        document.getElementById("globalTest").textContent = gTest;
+        document.getElementById("globalReali").textContent = gReali;
+      }
+
+      function updateModeUI(){
+        const toggle = document.getElementById("demoModeToggle");
+        const status = document.getElementById("modeStatus");
+        const demoMode = getDemoMode();
+        if(toggle) toggle.checked = demoMode;
+        if(status){
+          if(demoMode){
+            status.textContent = "DEMO ATTIVA";
+            status.className = "mode-status demo";
+          } else {
+            status.textContent = "REALE";
+            status.className = "mode-status reale";
+          }
+        }
+      }
+
+      function renderTable(section){
+        const container = document.querySelector(`[data-table="${section}"]`);
+        const countEl = document.querySelector(`[data-count="${section}"]`);
+        if(!container) return;
+
+        const allData = loadData(section);
+        const data = filterByMode(allData);
+        const cols = COLUMNS[section];
+
+        // Update summary counts
+        updateSummary(section, allData);
+
+        if(countEl) countEl.textContent = data.length;
+
+        if(data.length === 0){
+          container.innerHTML = `<div class="empty-state">Nessun record</div>`;
+          return;
+        }
+
+        const rows = data.slice(-20).reverse();
+
+        let html = `<table class="admin-table"><thead><tr>`;
+        cols.forEach(c => {
+          html += `<th>${LABELS[c] || c}</th>`;
+        });
+        html += `</tr></thead><tbody>`;
+
+        rows.forEach(row => {
+          html += `<tr>`;
+          cols.forEach(c => {
+            html += `<td title="${String(row[c] || "")}">${formatValue(row[c], c)}</td>`;
+          });
+          html += `</tr>`;
+        });
+
+        html += `</tbody></table>`;
+        container.innerHTML = html;
+      }
+
+      function renderAll(){
+        updateModeUI();
+        Object.keys(LS_KEYS).forEach(renderTable);
+        updateGlobalSummary();
+      }
+
+      function exportJSON(section){
+        const allData = loadData(section);
+        const data = filterByMode(allData);
+        const modeLabel = getDemoMode() ? "demo" : "reale";
+        const blob = new Blob([JSON.stringify(data, null, 2)], {type: "application/json"});
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = `circuito_napoli_${section}_${modeLabel}_${new Date().toISOString().slice(0,10)}.json`;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+      }
+
+      function resetSection(section){
+        if(!confirm(`Sei sicuro di voler cancellare tutti i dati di "${section}"?`)) return;
+        localStorage.removeItem(LS_KEYS[section]);
+        renderTable(section);
+        updateGlobalSummary();
+        if(typeof refreshKPI === "function") refreshKPI();
+      }
+
+      // Event listeners
+      document.querySelectorAll("[data-export]").forEach(btn => {
+        btn.addEventListener("click", () => exportJSON(btn.dataset.export));
+      });
+
+      document.querySelectorAll("[data-reset-section]").forEach(btn => {
+        btn.addEventListener("click", () => resetSection(btn.dataset.resetSection));
+      });
+
+      // CSV Export columns per section (no email/phone for privacy)
+      const CSV_COLUMNS = {
+        buyer: ["id", "createdAt", "city", "range", "reason", "timing", "budgetMax", "zone", "expectation", "isTest", "source"],
+        seller: ["id", "createdAt", "city", "range", "sellReason", "zone", "type", "price", "timing", "isTest", "source"],
+        partner: ["id", "createdAt", "city", "name", "role", "zone", "services", "isTest", "source"],
+        invest: ["id", "createdAt", "city", "name", "ticket", "profile", "isTest", "source"]
+      };
+
+      function escapeCSV(val){
+        if(val === null || val === undefined) return "";
+        const str = String(val);
+        if(str.includes(",") || str.includes('"') || str.includes("\n")){
+          return '"' + str.replace(/"/g, '""') + '"';
+        }
+        return str;
+      }
+
+      function exportCSV(section){
+        const allData = loadData(section);
+        const data = filterByMode(allData);
+        const modeLabel = getDemoMode() ? "demo" : "reale";
+        const cols = CSV_COLUMNS[section];
+        const header = cols.join(",");
+        const rows = data.map(item => {
+          return cols.map(c => escapeCSV(item[c])).join(",");
+        });
+        const csv = [header, ...rows].join("\n");
+        const blob = new Blob([csv], {type: "text/csv;charset=utf-8"});
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = `circuito_napoli_${section}_${modeLabel}_${new Date().toISOString().slice(0,10)}.csv`;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+      }
+
+      document.querySelectorAll("[data-export-csv]").forEach(btn => {
+        btn.addEventListener("click", () => exportCSV(btn.dataset.exportCsv));
+      });
+
+      // Demo Mode toggle listener
+      document.getElementById("demoModeToggle").addEventListener("change", function(){
+        setDemoMode(this.checked);
+        renderAll();
+      });
+
+      // Init
+      document.addEventListener("DOMContentLoaded", renderAll);
+
+      // Expose renderAll globally for seed/cleanup
+      window.adminRenderAll = renderAll;
+    })();
+
+    // ========== SEED & CLEANUP ==========
+    (function(){
+      const LS_KEYS = {
+        buyer: "circuito_napoli_buyer",
+        seller: "circuito_napoli_seller",
+        partner: "circuito_napoli_partner",
+        invest: "circuito_napoli_invest"
+      };
+
+      const ZONES = [
+        "Vomero", "Arenella", "Fuorigrotta", "Chiaia", "Centro Storico",
+        "Colli Aminei", "Bagnoli", "Posillipo", "Soccavo", "Pianura",
+        "San Giovanni a Teduccio", "Portici"
+      ];
+
+      const BUYER_REASONS = ["prima_casa", "cambio_casa", "investimento", "valuto_opportunita"];
+      const BUYER_TIMINGS = ["subito", "3_6", "6_12", "esplorativo"];
+      const BUYER_EXPECTATIONS = ["off_market", "sotto_mercato", "diretto", "motivato", "non_lo_so"];
+      const SELLER_TYPES = ["bilocale", "trilocale", "quadrilocale", "attico", "indipendente"];
+      const SELLER_TIMINGS = ["subito", "3_6", "6_12", "valuto"];
+      const PARTNER_ROLES = ["agente", "imprenditore", "consulente"];
+      const INVESTOR_TICKETS = ["5k", "10k", "15k", "25k"];
+
+      const FIRST_NAMES = ["Marco", "Luca", "Giovanni", "Paolo", "Francesco", "Alessandro", "Andrea", "Matteo", "Lorenzo", "Davide", "Maria", "Anna", "Giulia", "Francesca", "Sara", "Laura", "Chiara", "Valentina", "Alessia", "Martina"];
+      const LAST_NAMES = ["Rossi", "Russo", "Ferrari", "Esposito", "Bianchi", "Romano", "Colombo", "Ricci", "Marino", "Greco", "Bruno", "Gallo", "Conti", "De Luca", "Mancini", "Costa", "Giordano", "Rizzo", "Lombardi", "Moretti"];
+
+      function uuid(){
+        return 'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g, c => {
+          const r = Math.random() * 16 | 0;
+          return (c === 'x' ? r : (r & 0x3 | 0x8)).toString(16);
+        });
+      }
+
+      function pick(arr){ return arr[Math.floor(Math.random() * arr.length)]; }
+      function randInt(min, max){ return Math.floor(Math.random() * (max - min + 1)) + min; }
+      function randPrice(){ return Math.round(randInt(100000, 300000) / 5000) * 5000; }
+      function randDate(daysBack = 60){
+        const d = new Date();
+        d.setDate(d.getDate() - randInt(0, daysBack));
+        d.setHours(randInt(8, 20), randInt(0, 59), 0, 0);
+        return d.toISOString();
+      }
+      function randName(){ return pick(FIRST_NAMES) + " " + pick(LAST_NAMES); }
+      function randEmail(name){ return name.toLowerCase().replace(" ", ".") + randInt(1,99) + "@demo.local"; }
+
+      function loadArr(key){
+        try { return JSON.parse(localStorage.getItem(key) || "[]"); }
+        catch { return []; }
+      }
+      function saveArr(key, arr){ localStorage.setItem(key, JSON.stringify(arr)); }
+
+      function generateBuyers(count){
+        const arr = [];
+        for(let i = 0; i < count; i++){
+          arr.push({
+            id: uuid(),
+            createdAt: randDate(),
+            city: "Napoli",
+            range: "100k-300k",
+            source: "napoli_pilot_test",
+            isTest: true,
+            email: "buyer" + (i+1) + "@demo.local",
+            phone: "+39 333 " + randInt(1000000, 9999999),
+            zone: pick(ZONES),
+            budgetMax: randPrice(),
+            reason: pick(BUYER_REASONS),
+            timing: pick(BUYER_TIMINGS),
+            expectation: pick(BUYER_EXPECTATIONS),
+            consent: true
+          });
+        }
+        return arr;
+      }
+
+      function generateSellers(count){
+        const arr = [];
+        for(let i = 0; i < count; i++){
+          arr.push({
+            id: uuid(),
+            createdAt: randDate(),
+            city: "Napoli",
+            range: "100k-300k",
+            source: "napoli_pilot_test",
+            isTest: true,
+            email: "seller" + (i+1) + "@demo.local",
+            phone: "+39 333 " + randInt(1000000, 9999999),
+            zone: pick(ZONES),
+            type: pick(SELLER_TYPES),
+            price: randPrice(),
+            timing: pick(SELLER_TIMINGS),
+            sellReason: pick(["cambio", "liquidita", "eredita", "investimento"]),
+            avoid: [],
+            consent: true
+          });
+        }
+        return arr;
+      }
+
+      function generatePartners(count){
+        const arr = [];
+        for(let i = 0; i < count; i++){
+          const name = randName();
+          arr.push({
+            id: uuid(),
+            createdAt: randDate(),
+            city: "Napoli",
+            range: "100k-300k",
+            source: "napoli_pilot_test",
+            isTest: true,
+            name: name,
+            email: randEmail(name),
+            role: pick(PARTNER_ROLES),
+            zone: pick(ZONES),
+            services: "Servizi immobiliari zona " + pick(ZONES)
+          });
+        }
+        return arr;
+      }
+
+      function generateInvestors(count){
+        const arr = [];
+        for(let i = 0; i < count; i++){
+          const name = randName();
+          arr.push({
+            id: uuid(),
+            createdAt: randDate(),
+            city: "Napoli",
+            range: "100k-300k",
+            source: "napoli_pilot_test",
+            isTest: true,
+            name: name,
+            email: randEmail(name),
+            ticket: pick(INVESTOR_TICKETS),
+            profile: pick(["business_angel", "privato", "family_office"]),
+            consent: true
+          });
+        }
+        return arr;
+      }
+
+      function seedTestData(){
+        if(!confirm("Vuoi caricare dati test realistici per Napoli?\n(45 Buyer, 20 Seller, 7 Partner, 10 Investitori)")) return;
+
+        // Buyers
+        const buyers = loadArr(LS_KEYS.buyer);
+        buyers.push(...generateBuyers(45));
+        saveArr(LS_KEYS.buyer, buyers);
+
+        // Sellers
+        const sellers = loadArr(LS_KEYS.seller);
+        sellers.push(...generateSellers(20));
+        saveArr(LS_KEYS.seller, sellers);
+
+        // Partners
+        const partners = loadArr(LS_KEYS.partner);
+        partners.push(...generatePartners(7));
+        saveArr(LS_KEYS.partner, partners);
+
+        // Investors
+        const investors = loadArr(LS_KEYS.invest);
+        investors.push(...generateInvestors(10));
+        saveArr(LS_KEYS.invest, investors);
+
+        alert("Dati test caricati con successo!");
+        refreshUI();
+      }
+
+      function cleanTestData(){
+        if(!confirm("Vuoi rimuovere SOLO i dati test (isTest:true)?\nI dati reali verranno preservati.")) return;
+
+        Object.keys(LS_KEYS).forEach(key => {
+          const arr = loadArr(LS_KEYS[key]);
+          const filtered = arr.filter(item => item.isTest !== true);
+          saveArr(LS_KEYS[key], filtered);
+        });
+
+        alert("Dati test rimossi. Dati reali preservati.");
+        refreshUI();
+      }
+
+      function resetAllData(){
+        if(!confirm("Vuoi cancellare TUTTI i dati (test e reali)?")) return;
+        Object.values(LS_KEYS).forEach(k => localStorage.removeItem(k));
+        alert("Tutti i dati sono stati cancellati.");
+        refreshUI();
+      }
+
+      function refreshUI(){
+        if(typeof window.adminRenderAll === "function") window.adminRenderAll();
+        if(typeof refreshKPI === "function") refreshKPI();
+      }
+
+      document.addEventListener("DOMContentLoaded", function(){
+        document.getElementById("btnSeedTest").addEventListener("click", seedTestData);
+        document.getElementById("btnCleanTest").addEventListener("click", cleanTestData);
+        document.getElementById("btnResetAll").addEventListener("click", resetAllData);
+      });
+    })();
+  </script>
+</body>
+</html>

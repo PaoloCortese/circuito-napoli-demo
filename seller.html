@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Venditori — Circuito Riservato Napoli</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <header>
+    <div class="header-inner">
+      <a href="index.html" class="logo">Circuito Riservato</a>
+      <nav>
+        <a href="index.html">Home</a>
+        <a href="buyer.html">Acquirenti</a>
+        <a href="seller.html" class="active">Venditori</a>
+        <a href="partner.html">Partner</a>
+        <a href="invest.html">Investitori</a>
+        <a href="roadmap.html">Roadmap</a>
+        <a href="admin.html">Backoffice</a>
+        <a href="match.html">Matching</a>
+        <a href="report.html">Report</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <h1 class="page-title">Vendo Casa a Napoli</h1>
+    <p class="lead">Scopri quanti acquirenti qualificati ci sono nel circuito per il tuo immobile, prima di pubblicarlo.</p>
+
+    <div class="card">
+      <h2 class="card-title">Richiesta Venditore</h2>
+      <span class="pill">Fascia 100k–300k</span>
+
+      <div class="stepper mt-20" data-flow="seller">
+        <div class="progress-bar">
+          <div class="progress-bar-fill" data-progress style="width: 0%"></div>
+        </div>
+        <div class="step-indicator">Step <span data-step>1</span> di 4</div>
+
+        <!-- Step 1: Motivazione -->
+        <div class="step is-active" data-step-panel="1">
+          <h3>Perché vuoi vendere?</h3>
+          <div class="choices">
+            <button class="choice" data-pick="sellReason" data-val="cambio">Cambio casa</button>
+            <button class="choice" data-pick="sellReason" data-val="liquidita">Necessità liquidità</button>
+            <button class="choice" data-pick="sellReason" data-val="eredita">Eredità</button>
+            <button class="choice" data-pick="sellReason" data-val="investimento">Disinvestimento</button>
+          </div>
+          <div class="actions">
+            <button class="btn primary" data-next>Avanti &rarr;</button>
+          </div>
+        </div>
+
+        <!-- Step 2: Cosa evitare -->
+        <div class="step" data-step-panel="2">
+          <h3>Cosa vuoi evitare?</h3>
+          <p>Puoi selezionare più opzioni.</p>
+          <div class="choices">
+            <button class="choice" data-pick="avoid" data-val="visite-continue">Visite continue</button>
+            <button class="choice" data-pick="avoid" data-val="pubblicita">Pubblicità online</button>
+            <button class="choice" data-pick="avoid" data-val="trattative-lunghe">Trattative lunghe</button>
+            <button class="choice" data-pick="avoid" data-val="curiosi">Curiosi e perditempo</button>
+          </div>
+          <div class="actions">
+            <button class="btn secondary" data-prev>&larr; Indietro</button>
+            <button class="btn primary" data-next>Avanti &rarr;</button>
+          </div>
+        </div>
+
+        <!-- Step 3: Dettagli immobile -->
+        <div class="step" data-step-panel="3">
+          <h3>Dettagli del tuo immobile</h3>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="zone">Zona</label>
+              <input type="text" id="zone" data-input="zone" placeholder="Es: Vomero, Chiaia...">
+            </div>
+            <div class="form-group">
+              <label for="type">Tipologia</label>
+              <select id="type" data-input="type">
+                <option value="">Seleziona...</option>
+                <option value="appartamento">Appartamento</option>
+                <option value="villa">Villa/Villetta</option>
+                <option value="attico">Attico</option>
+                <option value="loft">Loft</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="price">Prezzo richiesto (&euro;)</label>
+              <input type="number" id="price" data-input="price" min="100000" max="300000" step="5000" value="200000">
+            </div>
+            <div class="form-group">
+              <label for="timing">Tempistiche vendita</label>
+              <select id="timing" data-input="timing">
+                <option value="">Seleziona...</option>
+                <option value="subito">Urgente (1-2 mesi)</option>
+                <option value="medio">Normale (3-6 mesi)</option>
+                <option value="lungo">Con calma (6+ mesi)</option>
+              </select>
+            </div>
+          </div>
+          <div class="actions">
+            <button class="btn secondary" data-prev>&larr; Indietro</button>
+            <button class="btn primary" data-next>Verifica compatibilità &rarr;</button>
+          </div>
+        </div>
+
+        <!-- Step 4: Compatibilità e submit -->
+        <div class="step" data-step-panel="4">
+          <h3>Analisi compatibilità</h3>
+          <div data-compat-result>
+            <p class="text-muted">Calcolando la compatibilità con gli acquirenti nel circuito...</p>
+          </div>
+
+          <h3 class="mt-20">Completa la richiesta</h3>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="email">Email *</label>
+              <input type="email" id="email" data-input="email" placeholder="tua@email.com" required>
+            </div>
+            <div class="form-group">
+              <label for="phone">Telefono (opzionale)</label>
+              <input type="tel" id="phone" data-input="phone" placeholder="+39...">
+            </div>
+          </div>
+          <div class="form-group inline">
+            <input type="checkbox" id="consent" data-input="consent">
+            <label for="consent">Acconsento al trattamento dei dati personali (demo)</label>
+          </div>
+          <div class="actions">
+            <button class="btn secondary" data-prev>&larr; Indietro</button>
+            <button class="btn primary" data-submit>Invia richiesta</button>
+          </div>
+          <div class="result" data-result></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2 class="card-title">Vantaggi per i venditori</h2>
+      <div class="grid2">
+        <div class="box">
+          <h3>Domanda verificata</h3>
+          <div class="muted">Saprai quanti acquirenti qualificati ci sono prima di pubblicare</div>
+        </div>
+        <div class="box">
+          <h3>Discrezione totale</h3>
+          <div class="muted">Nessuna pubblicità, solo contatti mirati con consenso</div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    Demo Pilota Napoli — Circuito Riservato &copy; 2024
+  </footer>
+</body>
+</html>

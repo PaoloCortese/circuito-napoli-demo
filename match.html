@@ -1,0 +1,567 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Matching — Circuito Riservato Napoli</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="app.js"></script>
+  <style>
+    .filter-row {
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      margin-bottom: 20px;
+    }
+    .filter-row .form-group {
+      margin-bottom: 0;
+      flex: 1;
+      min-width: 150px;
+    }
+    .match-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.85rem;
+      margin-top: 16px;
+    }
+    .match-table th,
+    .match-table td {
+      padding: 12px;
+      text-align: left;
+      border-bottom: 1px solid #eee;
+    }
+    .match-table th {
+      background: #f9fafb;
+      font-weight: 600;
+      color: #555;
+      text-transform: uppercase;
+      font-size: 0.75rem;
+    }
+    .match-table tr:hover {
+      background: #fafafa;
+    }
+    .badge-compat {
+      background: #d1fae5;
+      color: #065f46;
+      padding: 4px 10px;
+      border-radius: 12px;
+      font-size: 0.8rem;
+      font-weight: 600;
+    }
+    .badge-compat.zero {
+      background: #fee2e2;
+      color: #991b1b;
+    }
+    .expand-btn {
+      background: #2563eb;
+      color: #fff;
+      border: none;
+      padding: 6px 12px;
+      border-radius: 6px;
+      font-size: 0.8rem;
+      cursor: pointer;
+    }
+    .expand-btn:hover {
+      background: #1d4ed8;
+    }
+    .buyer-panel {
+      display: none;
+      background: #f9fafb;
+      padding: 16px;
+      border-radius: 8px;
+      margin-top: 8px;
+    }
+    .buyer-panel.open {
+      display: block;
+    }
+    .buyer-card {
+      background: #fff;
+      border: 1px solid #e5e5e5;
+      border-radius: 8px;
+      padding: 14px;
+      margin-bottom: 12px;
+    }
+    .buyer-card:last-child {
+      margin-bottom: 0;
+    }
+    .buyer-card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+    }
+    .buyer-score {
+      background: #2563eb;
+      color: #fff;
+      padding: 4px 10px;
+      border-radius: 12px;
+      font-size: 0.75rem;
+      font-weight: 600;
+    }
+    .buyer-details {
+      font-size: 0.85rem;
+      color: #555;
+    }
+    .buyer-details span {
+      display: inline-block;
+      margin-right: 16px;
+    }
+    .msg-buttons {
+      display: flex;
+      gap: 8px;
+      margin-top: 10px;
+      flex-wrap: wrap;
+    }
+    .msg-btn {
+      background: #e5e5e5;
+      border: none;
+      padding: 6px 12px;
+      border-radius: 6px;
+      font-size: 0.75rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+    .msg-btn:hover {
+      background: #d5d5d5;
+    }
+    .msg-btn.whatsapp {
+      background: #25d366;
+      color: #fff;
+    }
+    .msg-btn.email {
+      background: #2563eb;
+      color: #fff;
+    }
+    .seller-msg-box {
+      background: #fffbeb;
+      border: 1px solid #fcd34d;
+      padding: 14px;
+      border-radius: 8px;
+      margin-bottom: 16px;
+    }
+    .copy-toast {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: #1a1a1a;
+      color: #fff;
+      padding: 12px 20px;
+      border-radius: 8px;
+      font-size: 0.9rem;
+      opacity: 0;
+      transform: translateY(20px);
+      transition: all 0.3s;
+      z-index: 1000;
+    }
+    .copy-toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .empty-state {
+      text-align: center;
+      padding: 40px;
+      color: #888;
+    }
+    .table-wrapper {
+      overflow-x: auto;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="header-inner">
+      <a href="index.html" class="logo">Circuito Riservato</a>
+      <nav>
+        <a href="index.html">Home</a>
+        <a href="buyer.html">Acquirenti</a>
+        <a href="seller.html">Venditori</a>
+        <a href="partner.html">Partner</a>
+        <a href="invest.html">Investitori</a>
+        <a href="roadmap.html">Roadmap</a>
+        <a href="admin.html">Backoffice</a>
+        <a href="match.html" class="active">Matching</a>
+        <a href="report.html">Report</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <h1 class="page-title">Matching Buyer ↔ Seller</h1>
+    <p class="lead">Trova i buyer compatibili per ogni immobile nel circuito.</p>
+
+    <div class="card">
+      <h2 class="card-title">Filtri e Calcolo</h2>
+      <div class="filter-row">
+        <div class="form-group">
+          <label for="filterZona">Zona</label>
+          <input type="text" id="filterZona" placeholder="Es: Vomero, Chiaia...">
+        </div>
+        <div class="form-group">
+          <label for="filterPrezzoMax">Prezzo max (&euro;)</label>
+          <input type="number" id="filterPrezzoMax" min="0" step="5000" placeholder="300000">
+        </div>
+        <div class="form-group" style="flex:0;">
+          <label>&nbsp;</label>
+          <button class="btn primary" id="btnCalcola">Calcola match</button>
+        </div>
+        <div class="form-group" style="flex:0;">
+          <label>&nbsp;</label>
+          <button class="btn secondary" id="btnRefresh">Aggiorna dati</button>
+        </div>
+      </div>
+
+      <div class="table-wrapper">
+        <table class="match-table">
+          <thead>
+            <tr>
+              <th>Data</th>
+              <th>Zona</th>
+              <th>Tipo</th>
+              <th>Prezzo</th>
+              <th>Timing</th>
+              <th>Compatibili</th>
+              <th>Azioni</th>
+            </tr>
+          </thead>
+          <tbody id="sellerTableBody">
+            <tr><td colspan="7" class="empty-state">Clicca "Calcola match" per iniziare</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="note info mt-20">
+      <strong>Come funziona:</strong> Il sistema confronta ogni seller con i buyer registrati, calcolando compatibilità su zona, budget e tempistiche. I messaggi pronti rispettano la privacy: email/telefono sono mascherati.
+    </div>
+  </main>
+
+  <footer>
+    Demo Pilota Napoli — Circuito Riservato &copy; 2024
+  </footer>
+
+  <div class="copy-toast" id="copyToast">Copiato negli appunti!</div>
+
+  <script>
+    (function(){
+      const LS_KEYS = {
+        buyer: "circuito_napoli_buyer",
+        seller: "circuito_napoli_seller"
+      };
+
+      let sellersData = [];
+      let buyersData = [];
+
+      function loadData(){
+        try {
+          sellersData = JSON.parse(localStorage.getItem(LS_KEYS.seller) || "[]");
+          buyersData = JSON.parse(localStorage.getItem(LS_KEYS.buyer) || "[]");
+        } catch {
+          sellersData = [];
+          buyersData = [];
+        }
+      }
+
+      function maskEmail(email){
+        if(!email) return "—";
+        if(email.endsWith("@demo.local")) return email;
+        const [local, domain] = email.split("@");
+        if(!domain) return "***";
+        const maskedLocal = local.charAt(0) + "***";
+        const domainParts = domain.split(".");
+        const maskedDomain = domainParts[0].charAt(0) + "***." + (domainParts[1] || "***");
+        return maskedLocal + "@" + maskedDomain;
+      }
+
+      function zoneMatch(buyerZone, sellerZone){
+        if(!buyerZone || !sellerZone) return true;
+        const bz = buyerZone.toLowerCase().trim();
+        const sz = sellerZone.toLowerCase().trim();
+        if(!bz || !sz) return true;
+        return bz.includes(sz) || sz.includes(bz);
+      }
+
+      function timingScore(buyerTiming, sellerTiming){
+        const bt = (buyerTiming || "").toLowerCase();
+        const st = (sellerTiming || "").toLowerCase();
+
+        const immediateB = bt.includes("subito") || bt.includes("1-3") || bt.includes("1_3");
+        const mediumB = bt.includes("medio") || bt.includes("3-6") || bt.includes("3_6");
+        const longB = bt.includes("lungo") || bt.includes("6+") || bt.includes("6_12") || bt.includes("calma");
+
+        const immediateS = st.includes("subito") || st.includes("urgente") || st.includes("1-2") || st.includes("1_2");
+        const mediumS = st.includes("medio") || st.includes("normale") || st.includes("3-6") || st.includes("3_6");
+        const longS = st.includes("lungo") || st.includes("calma") || st.includes("6+") || st.includes("6_12");
+
+        if(immediateB && (immediateS || mediumS)) return 2;
+        if(mediumB && (immediateS || mediumS)) return 2;
+        if(longB && longS) return 2;
+        return 0;
+      }
+
+      function calculateScore(buyer, seller){
+        let score = 0;
+
+        // Timing
+        score += timingScore(buyer.timing, seller.timing);
+
+        // Expectation
+        const exp = (buyer.expectation || "").toLowerCase();
+        if(exp.includes("off") || exp.includes("diretto") || exp.includes("offmarket")) {
+          score += 1;
+        }
+
+        // Reason + type euristica
+        const reason = (buyer.reason || "").toLowerCase();
+        const type = (seller.type || "").toLowerCase();
+        if(reason.includes("prima") && (type.includes("bilo") || type.includes("trilo") || type.includes("appart"))) {
+          score += 1;
+        }
+
+        return score;
+      }
+
+      function findCompatibleBuyers(seller){
+        const price = Number(seller.price) || 0;
+        const sellerZone = seller.zone || "";
+
+        const compatible = buyersData.filter(b => {
+          const budget = Number(b.budgetMax) || 0;
+          if(budget < price) return false;
+          if(!zoneMatch(b.zone, sellerZone)) return false;
+          return true;
+        });
+
+        // Score and sort
+        const scored = compatible.map(b => ({
+          ...b,
+          score: calculateScore(b, seller)
+        }));
+
+        scored.sort((a, b) => {
+          if(b.score !== a.score) return b.score - a.score;
+          return (Number(b.budgetMax) || 0) - (Number(a.budgetMax) || 0);
+        });
+
+        return scored;
+      }
+
+      function formatDate(iso){
+        if(!iso) return "—";
+        const d = new Date(iso);
+        return d.toLocaleDateString("it-IT");
+      }
+
+      function formatPrice(p){
+        if(!p) return "—";
+        return "€" + Number(p).toLocaleString("it-IT");
+      }
+
+      function showToast(msg){
+        const toast = document.getElementById("copyToast");
+        toast.textContent = msg || "Copiato negli appunti!";
+        toast.classList.add("show");
+        setTimeout(() => toast.classList.remove("show"), 2000);
+      }
+
+      function copyToClipboard(text){
+        navigator.clipboard.writeText(text).then(() => {
+          showToast();
+        }).catch(() => {
+          // Fallback
+          const ta = document.createElement("textarea");
+          ta.value = text;
+          document.body.appendChild(ta);
+          ta.select();
+          document.execCommand("copy");
+          document.body.removeChild(ta);
+          showToast();
+        });
+      }
+
+      function generateBuyerWhatsApp(buyer, seller){
+        const zona = seller.zone || "Napoli";
+        const fascia = formatPrice(seller.price);
+        return `Ciao! Dal Circuito Riservato Napoli: abbiamo un'opportunità compatibile con il tuo profilo in zona ${zona}, fascia ${fascia}. Se sei interessato/a, rispondi OK e ti condivido i dettagli. Grazie!`;
+      }
+
+      function generateBuyerEmail(buyer, seller){
+        const zona = seller.zone || "Napoli";
+        const tipo = seller.type || "immobile";
+        const prezzo = formatPrice(seller.price);
+        const timing = seller.timing || "da definire";
+
+        return `Gentile utente,
+
+dal Circuito Riservato Napoli abbiamo individuato un'opportunità che potrebbe interessarti:
+
+• Zona: ${zona}
+• Tipologia: ${tipo}
+• Fascia di prezzo: ${prezzo}
+• Tempistiche venditore: ${timing}
+
+Se desideri ricevere maggiori dettagli e avviare un contatto riservato, rispondi a questa email confermando il tuo interesse.
+
+Cordiali saluti,
+Circuito Riservato Napoli`;
+      }
+
+      function generateSellerMessage(seller, compatCount){
+        const zona = seller.zone || "Napoli";
+        const prezzo = formatPrice(seller.price);
+        const sblocco = compatCount >= 5 ? "5" : String(compatCount);
+
+        return `Gentile venditore,
+
+per il tuo immobile in zona ${zona} (${prezzo}) risultano ${compatCount} profili compatibili nel Circuito Riservato.
+
+Vuoi sbloccare i primi ${sblocco} contatti e avviare una trattativa mediata e riservata?
+
+Rispondi a questo messaggio per procedere.
+
+Circuito Riservato Napoli`;
+      }
+
+      function renderSellerRow(seller, index){
+        const compatibles = findCompatibleBuyers(seller);
+        const count = compatibles.length;
+        const badgeClass = count === 0 ? "badge-compat zero" : "badge-compat";
+
+        return `
+          <tr>
+            <td>${formatDate(seller.createdAt)}</td>
+            <td>${seller.zone || "—"}</td>
+            <td>${seller.type || "—"}</td>
+            <td>${formatPrice(seller.price)}</td>
+            <td>${seller.timing || "—"}</td>
+            <td><span class="${badgeClass}">Buyer: ${count}</span></td>
+            <td>
+              ${count > 0 ? `<button class="expand-btn" data-seller-idx="${index}">Vedi top 5</button>` : "—"}
+            </td>
+          </tr>
+          <tr class="buyer-panel-row" data-panel-for="${index}">
+            <td colspan="7" style="padding:0;border:none;">
+              <div class="buyer-panel" id="panel-${index}">
+                ${count > 0 ? renderBuyerPanel(seller, compatibles.slice(0, 5), count) : ""}
+              </div>
+            </td>
+          </tr>
+        `;
+      }
+
+      function renderBuyerPanel(seller, topBuyers, totalCount){
+        let html = `
+          <div class="seller-msg-box">
+            <strong>Messaggio per il Seller:</strong>
+            <p style="margin:8px 0;font-size:0.9rem;">Questo venditore ha ${totalCount} buyer compatibili.</p>
+            <button class="msg-btn" onclick="window.matchApp.copySellerMsg(${JSON.stringify(seller).replace(/"/g, '&quot;')}, ${totalCount})">
+              📋 Copia messaggio Seller
+            </button>
+          </div>
+          <h4 style="margin-bottom:12px;">Top ${topBuyers.length} Buyer compatibili</h4>
+        `;
+
+        topBuyers.forEach((buyer, i) => {
+          const emailDisplay = maskEmail(buyer.email);
+          html += `
+            <div class="buyer-card">
+              <div class="buyer-card-header">
+                <span><strong>#${i+1}</strong> — ${emailDisplay}</span>
+                <span class="buyer-score">Score: ${buyer.score}</span>
+              </div>
+              <div class="buyer-details">
+                <span><strong>Budget:</strong> ${formatPrice(buyer.budgetMax)}</span>
+                <span><strong>Zona:</strong> ${buyer.zone || "—"}</span>
+                <span><strong>Timing:</strong> ${buyer.timing || "—"}</span>
+                <span><strong>Motivo:</strong> ${buyer.reason || "—"}</span>
+              </div>
+              <div class="msg-buttons">
+                <button class="msg-btn whatsapp" onclick="window.matchApp.copyBuyerWA(${JSON.stringify(buyer).replace(/"/g, '&quot;')}, ${JSON.stringify(seller).replace(/"/g, '&quot;')})">
+                  📱 WhatsApp Buyer
+                </button>
+                <button class="msg-btn email" onclick="window.matchApp.copyBuyerEmail(${JSON.stringify(buyer).replace(/"/g, '&quot;')}, ${JSON.stringify(seller).replace(/"/g, '&quot;')})">
+                  ✉️ Email Buyer
+                </button>
+              </div>
+            </div>
+          `;
+        });
+
+        return html;
+      }
+
+      function renderTable(){
+        const tbody = document.getElementById("sellerTableBody");
+        const filterZona = document.getElementById("filterZona").value.toLowerCase().trim();
+        const filterPrezzo = Number(document.getElementById("filterPrezzoMax").value) || Infinity;
+
+        // Filter sellers
+        let filtered = sellersData.filter(s => {
+          const price = Number(s.price) || 0;
+          if(price > filterPrezzo) return false;
+          if(filterZona && s.zone && !s.zone.toLowerCase().includes(filterZona)) return false;
+          return true;
+        });
+
+        // Sort by createdAt desc
+        filtered.sort((a, b) => new Date(b.createdAt || 0) - new Date(a.createdAt || 0));
+
+        // Limit to 20
+        filtered = filtered.slice(0, 20);
+
+        if(filtered.length === 0){
+          tbody.innerHTML = `<tr><td colspan="7" class="empty-state">Nessun seller trovato</td></tr>`;
+          return;
+        }
+
+        tbody.innerHTML = filtered.map((s, i) => renderSellerRow(s, i)).join("");
+
+        // Attach expand listeners
+        document.querySelectorAll(".expand-btn").forEach(btn => {
+          btn.addEventListener("click", function(){
+            const idx = this.dataset.sellerIdx;
+            const panel = document.getElementById("panel-" + idx);
+            if(panel){
+              panel.classList.toggle("open");
+              this.textContent = panel.classList.contains("open") ? "Chiudi" : "Vedi top 5";
+            }
+          });
+        });
+      }
+
+      // Exposed functions for inline onclick
+      window.matchApp = {
+        copyBuyerWA: function(buyer, seller){
+          const msg = generateBuyerWhatsApp(buyer, seller);
+          copyToClipboard(msg);
+        },
+        copyBuyerEmail: function(buyer, seller){
+          const msg = generateBuyerEmail(buyer, seller);
+          copyToClipboard(msg);
+        },
+        copySellerMsg: function(seller, count){
+          const msg = generateSellerMessage(seller, count);
+          copyToClipboard(msg);
+        }
+      };
+
+      // Init
+      document.addEventListener("DOMContentLoaded", function(){
+        loadData();
+
+        document.getElementById("btnCalcola").addEventListener("click", function(){
+          loadData();
+          renderTable();
+        });
+
+        document.getElementById("btnRefresh").addEventListener("click", function(){
+          loadData();
+          showToast("Dati aggiornati!");
+        });
+      });
+    })();
+  </script>
+</body>
+</html>
